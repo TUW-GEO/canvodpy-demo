@@ -347,7 +347,7 @@ def _(mo):
     `main` is completely unaffected. Its epochs are marked as GPS time
     (`epoch.attrs["time_system"] = "GPS"`): a store holds GPS time only and
     refuses data that doesn't record its time scale. The write takes its
-    chunks and compression from your settings file, so it needs the
+    chunk sizes and Icechunk settings from your settings file, so it needs the
     settings written from the store (see the top of this notebook).
     """)
     return
