@@ -126,6 +126,61 @@ def _(store):
 
 @app.cell
 def _(mo, stores_root):
+    import os as _os
+    import shutil as _shutil
+    import subprocess as _subprocess
+    import sys as _sys
+    from pathlib import Path as _Path
+
+    _cli = _shutil.which("canvodpy", path=str(_Path(_sys.executable).parent))
+    _info = _subprocess.run(
+        [_cli, "store", "info", "--path", str(stores_root / "gnss")],
+        env={**_os.environ, "NO_COLOR": "1", "COLUMNS": "200"},
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    _output = (_info.stdout or _info.stderr).replace(str(_Path.home()), "~")
+    # The summary at the top; the tree of every group and array follows it.
+    _summary = _output.strip("\n").split("\n\n")[0]
+
+    mo.md(
+        f"""
+    ## From the command line
+
+    `canvodpy store info --path` shows the same for any store folder (or
+    `s3://bucket/prefix`), without a settings file:
+
+    ```bash
+    canvodpy store info --path STORE
+    ```
+
+    ```text
+    {_summary}
+    ```
+
+    Below the summary it prints the tree of every group and array, and
+    `--group canopy_01` shows one group's dataset and metadata table.
+
+    `canvodpy store interact --path STORE` opens a store in a marimo
+    notebook of its own, to look around in or to analyze. uv installs the
+    same canvodpy version into an environment of the notebook's own
+    (marimo's `--sandbox`), so it needs [uv](https://docs.astral.sh/uv/).
+    The notebook opens the store without settings: canvodpy reads it, but
+    refuses commits, expiry, and garbage collection on it. The notebook is
+    deleted when marimo stops; save a copy from marimo's menu to keep your
+    work.
+
+    Both commands also take a site name instead of `--path`, for the
+    stores of a site in your settings file: `canvodpy store info SITE`,
+    `canvodpy store interact SITE --store vod`.
+    """
+    )
+    return
+
+
+@app.cell
+def _(mo, stores_root):
     from canvod.store import open_vod_store
 
     vod_store_path = stores_root / "vod"

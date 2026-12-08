@@ -571,12 +571,12 @@ def _(DAY, SITE, block, cli, message, mo, session_url, settings, work):
 
     The settings that shape a store's data (which signals and
     observables are kept, the orbit products, the preprocessing, the
-    compression, the chunk sizes, ...) are the store's **content
+    compression of Icechunk's metadata files, the chunk sizes, ...) are the store's **content
     settings**. The run that creates a store records them, and every
     later run that writes to it must have the same ones. This matters
     most on S3, where runs on other machines write to the same store.
 
-    A second run with another compression level (exit code {_code}):
+    A second run with another metadata compression level (exit code {_code}):
 
     ```text
     {block(message(_output, "The settings of this run differ"))}
