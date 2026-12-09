@@ -334,9 +334,7 @@ def _(mo):
 
     A run does not append. In a GNSS store each processing
     day gets one block of empty epoch slots, and every file is written
-    into its own slots, so writing a file again replaces it. A run refuses
-    a store written by appending, by canVODpy versions before day blocks;
-    `canvodpy store migrate SITE` moves it to day blocks once. Read a
+    into its own slots, so writing a file again replaces it. Read a
     group with `read_group()`.
 
     The VOD store is written the same way: each day of VOD gets a block at

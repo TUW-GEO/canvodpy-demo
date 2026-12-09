@@ -287,10 +287,6 @@ def _(mo):
       --set identity.title="Example site GNSS-T observations" \
       --reason "Clearer title"
     ```
-
-    A store written before the repository metadata is moved to the
-    current form once, with `canvodpy store migrate SITE`; runs refuse
-    it until then.
     """)
     return
 

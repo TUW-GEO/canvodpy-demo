@@ -897,9 +897,6 @@ def _(mo, store_path):
             "summaries",
         ):
             _section_dict = getattr(store_metadata, _sec).model_dump(mode="json")
-            # The history of a store is its commit log; leave out the
-            # history older snapshots hold.
-            _section_dict.pop("history", None)
             _all_rows.extend(_rows_for(_sec, _section_dict))
         full_metadata_table = mo.ui.table(
             _all_rows,

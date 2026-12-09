@@ -56,14 +56,6 @@ def _():
     | **CLI** | Command-line | `canvodpy run --site ...` | Running production ingestion (recommended) |
     | **Site pipeline** | Python, object-oriented | `Site(...).pipeline()` | Python-native scripting; what the CLI wraps internally |
 
-    Earlier versions of canvodpy exposed four numbered "API levels"
-    (L1 convenience one-liners, L2 fluent method chaining, L3 site
-    pipelines, L4 functional). L1, L2 and L4 were removed in v2.0.0: L1
-    was a thin wrapper around exactly what `Site.pipeline()` already
-    does, L2's fluent chain was superfluous alongside it, and L4 gave
-    different results than `canvodpy run`. Calling them raises an error
-    that names the replacement. This notebook covers what replaced them.
-
     ---
 
     """
