@@ -287,10 +287,6 @@ def _(mo):
       --set identity.title="Example site GNSS-T observations" \
       --reason "Clearer title"
     ```
-
-    A store written before the repository metadata is moved to the
-    current form once, with `canvodpy store migrate-metadata`; runs refuse
-    it until then.
     """)
     return
 
@@ -306,12 +302,12 @@ def _(mo):
     ```python
     from pathlib import Path
 
-    from canvod.store_metadata import scan_stores, write_stac_catalog
+    from canvod.store_metadata import scan_stores, write_catalog
 
     inventory = scan_stores(Path("/data/stores/"))
 
-    # STAC catalog at /data/stores/catalog.json, a collection next to each store
-    write_stac_catalog(Path("/data/stores/"))
+    # STAC catalog at /data/stores/catalog.json, with an item for each store
+    write_catalog(Path("/data/stores/"))
     ```
 
     STAC is a widely used standard for finding geospatial data; any STAC

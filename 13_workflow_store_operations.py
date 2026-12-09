@@ -341,14 +341,11 @@ def _(mo):
     mo.md(r"""
     ## Changing data on the branch
 
-    A small synthetic dataset, built inline (not real GNSS data) purely
-    to demonstrate `write_initial_group()` without touching any of the
-    real ingested groups. Written to the `demo/scratch` branch, so
-    `main` is completely unaffected. Its epochs are marked as GPS time
-    (`epoch.attrs["time_system"] = "GPS"`): a store holds GPS time only and
-    refuses data that doesn't record its time scale. The write takes its
-    chunks and compression from your settings file, so it needs the
-    settings written from the store (see the top of this notebook).
+    `assign_grid_cells_in_store()` assigns the observations of
+    `canopy_01` to the cells of a 5° equal-area grid. It writes on the
+    `demo/scratch` branch, so `main` is completely unaffected: first the
+    grid, at `grids/<grid_name>`, then the new `cell_id_<grid_name>`
+    variable.
     """)
     return
 
@@ -380,8 +377,8 @@ def _(demo_branch, demo_group, mo, store):
     **Grid cells in `{demo_group}` on `main`**: {_cells("main")} -- unchanged,
     a write on a branch never touches `main`.
 
-    And the graph once more -- `demo/scratch` now has one extra commit
-    that `main` doesn't:
+    And the graph once more -- `demo/scratch` now has the commits of
+    the write, which `main` doesn't:
     """)
     return
 
@@ -397,8 +394,8 @@ def _(demo_branch, mo):
     mo.md(f"""
     ## Commit history -- after
 
-    `{demo_branch}`'s history now has one more commit than `main`'s (the
-    write we just did); `main`'s own history (shown further up) is
+    `{demo_branch}`'s history now has the commits of the write we just
+    did, which `main`'s hasn't; `main`'s own history (shown further up) is
     completely unchanged -- branch isolation, not just naming.
 
     ```python
@@ -900,8 +897,6 @@ def _(mo, store_path):
             "summaries",
         ):
             _section_dict = getattr(store_metadata, _sec).model_dump(mode="json")
-            # Deprecated: the history of a store is its commit log.
-            _section_dict.pop("history", None)
             _all_rows.extend(_rows_for(_sec, _section_dict))
         full_metadata_table = mo.ui.table(
             _all_rows,
