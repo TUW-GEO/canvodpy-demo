@@ -63,6 +63,8 @@ def _():
     `canvodpy.demo_data("stores")`, canVODpy's published reference store.
     The operations below write to the store, so the notebook works on a
     copy in a temporary folder and the downloaded store stays as it is.
+    The published store is read-only, and its copy is too until the
+    notebook clears the status of the copy.
 
     **Settings**: reading a store and moving branches need no settings,
     but writing a group does, and the settings must match the ones the
@@ -95,12 +97,15 @@ def _(mo):
     from pathlib import Path
 
     from canvod.store import open_gnss_store
+    from canvod.store_metadata import clear_read_only
     from canvodpy import demo_data
 
     # The operations below write: work on a copy of the downloaded store.
     _published = demo_data("stores") / "stores" / "rosalia_rinex_v3_04" / "gnss"
     store_path = Path(tempfile.mkdtemp(prefix="canvodpy-demo-")) / "gnss"
     shutil.copytree(_published, store_path)
+    # The published store is read-only, and the copy keeps that status.
+    clear_read_only(store_path, "a copy to try the store operations on")
     store = open_gnss_store(store_path)
 
     _branches = store.get_branch_names()
@@ -113,9 +118,15 @@ def _(mo):
 
     ```python
     from canvod.store import open_gnss_store
+    from canvod.store_metadata import clear_read_only
 
-    store = open_gnss_store(store_path)  # a copy of demo_data("stores")
+    # store_path: a copy of demo_data("stores"), read-only like the original
+    clear_read_only(store_path, "a copy to try the store operations on")
+    store = open_gnss_store(store_path)
     ```
+
+    On the command line, the same is
+    `canvodpy store read-only --path <copy> --clear --reason "..."`.
 
     | Property | Value |
     |----------|-------|
