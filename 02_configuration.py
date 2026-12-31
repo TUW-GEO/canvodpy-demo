@@ -412,7 +412,7 @@ def _(SidsConfig, mo):
     # Custom list
     sids = SidsConfig(
         mode="custom",
-        custom_sids=["G01|L1|C", "G02|L1|C", "E01|L1|C"],
+        custom_sids=["G01|L1|C", "G02|L1|C", "E01|E1|C"],
     )
     ```
 
